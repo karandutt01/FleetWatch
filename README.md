@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+# FleetWatch – Shipment Risk Monitoring Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. Project Overview
 
-Currently, two official plugins are available:
+FleetWatch is a shipment monitoring dashboard designed for logistics operations coordinators.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It helps users monitor shipment statuses, identify delivery risks, investigate operational exceptions, and track shipment activity.
 
-## React Compiler
+## 2. Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
+- Vitest and React Testing Library (planned)
 
-## Expanding the ESLint configuration
+## 3. Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── features/
+│   └── shipments/
+│       ├── components/
+│       ├── types/
+│       ├── data/
+│       ├── services/
+│       ├── hooks/
+│       └── utils/
+├── App.tsx
+├── main.tsx
+└── index.css
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 4. Data Models
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The application currently uses five main entities:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Shipment:** Core shipment information, delivery status, priority, and references to related records.
+- **Carrier:** Delivery carrier information.
+- **Location:** Shipment origin and destination details.
+- **ShipmentException:** Operational issues associated with shipments.
+- **ShipmentEvent:** Timeline events representing shipment activities.
 
-```
+Related entities are referenced using IDs rather than duplicating complete objects inside shipment records.
+
+## 5. Mock Data
+
+The application currently uses local TypeScript mock datasets:
+
+- 12 shipment records
+- 4 carrier records
+- 5 location records
+- 3 shipment exception records
+- 25 shipment timeline events
+
+## 6. Architecture Decisions
+
+- Feature-based folder organization to keep shipment-related code together.
+- TypeScript interfaces for entity structures and type aliases for union types.
+- Separate mock data files for individual entities.
+- A service layer to separate data access from UI components.
+- Asynchronous service methods to support simulated loading behavior and prepare for future API integration.
+
+---
+
+*This README will be updated as development progresses.*
