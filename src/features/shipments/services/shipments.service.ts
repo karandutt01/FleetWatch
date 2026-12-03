@@ -86,11 +86,13 @@ export async function getShipmentsList(): Promise<ShipmentListItem[]> {
     locations.map((location) => [location.id, location])
   );
 
-  const shipmentsList = shipments.map((shipment) => ({
-    ...shipment,
-    carrier: carrierMap.get(shipment.carrierId) ?? null,
-    destination: locationMap.get(shipment.destinationId) ?? null,
-  }));
+  const shipmentsList = shipments.map((shipment) => {
+    return {
+      ...shipment,
+      carrier: carrierMap.get(shipment.carrierId) ?? null,
+      destination: locationMap.get(shipment.destinationId) ?? null,
+    };
+  });
 
   return shipmentsList;
 }
