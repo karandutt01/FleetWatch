@@ -9,6 +9,7 @@ import { exceptions } from "../data/exception";
 import { shipmentEvents } from "../data/shipment-events";
 import type { ShipmentEvent } from "../types/shipment-event.types";
 import type { ShipmentDetails } from "../types/shipment-details.types";
+import type { ShipmentListItem } from "../types/shipmentList.types";
 
 
 export async function getShipments(): Promise<Shipment[]> {
@@ -63,6 +64,7 @@ export async function getShipmentDetailsById(shipmentId: string): Promise<Shipme
     getShipmentEvents(shipment?.id)
   ])
 
+
   return {
     shipment,
     carrier,
@@ -71,4 +73,45 @@ export async function getShipmentDetailsById(shipmentId: string): Promise<Shipme
     exception,
     events,
   };
+}
+
+export async function getShipmentsList(): Promise<ShipmentListItem[]> {
+  const shipments = await getShipments();
+
+  const carrierMap = new Map<string, Carrier>(
+    carriers.map((carrier) => [carrier.id, carrier])
+  );
+
+  const locationMap = new Map<string, Location>(
+    locations.map((location) => [location.id, location])
+  );
+
+  const shipmentsList = shipments.map((shipment) => {
+    return {
+      ...shipment,
+      carrier: carrierMap.get(shipment.carrierId) ?? null,
+      destination: locationMap.get(shipment.destinationId) ?? null,
+    };
+  });
+
+  return shipmentsList;
+}
+
+export async function updateExceptionStatus(exceptionId: string, status: ShipmentException["status"]): Promise<ShipmentException | null> {
+
+  const exceptionIndex = exceptions.findIndex((item: ShipmentException) => item.id == exceptionId);
+
+  if (exceptionIndex === -1) {
+    return null;
+  }
+
+  const updatedException = {
+    ...exceptions[exceptionIndex],
+    status,
+    updatedAt: new Date().toISOString(),
+  };
+
+  exceptions[exceptionIndex] = updatedException;
+
+  return updatedException;
 }
