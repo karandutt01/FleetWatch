@@ -8,6 +8,7 @@ import type { ShipmentException } from "../types/shipment-exception.types";
 import { exceptions } from "../data/exception";
 import { shipmentEvents } from "../data/shipment-events";
 import type { ShipmentEvent } from "../types/shipment-event.types";
+import type { ShipmentDetails } from "../types/shipment-details.types";
 
 
 export async function getShipments(): Promise<Shipment[]> {
@@ -19,18 +20,18 @@ export async function getShipments(): Promise<Shipment[]> {
 export async function getShipmentById(shipmentId: string): Promise<Shipment | null> {
   await new Promise((resolve) => setTimeout(resolve, 500));
 
-  const shipment = shipmentData.find((shipment: Shipment) => shipment.id == shipmentId);
+  const shipment = shipmentData.find((shipment: Shipment) => shipment.id === shipmentId);
   return shipment ?? null;
 }
 
-export async function getCarrierById(carrierId: String | null): Promise<Carrier | null> {
-  const carrier = carriers.find((carrier) => carrier.id == carrierId);
+export async function getCarrierById(carrierId: string): Promise<Carrier | null> {
+  const carrier = carriers.find((carrier) => carrier.id === carrierId);
   return carrier ?? null;
 }
 
-export async function getLocationById(locationId: String | number): Promise<Location | null> {
+export async function getLocationById(locationId: string): Promise<Location | null> {
 
-  const location = locations.find((location) => location.id == locationId);
+  const location = locations.find((location) => location.id === locationId);
   return location ?? null;
 }
 
@@ -39,9 +40,35 @@ export async function getExceptionById(exceptionId: string): Promise<ShipmentExc
   return exception ?? null;
 }
 
-export async function getShipmentEvents(shipmentId: String): Promise<ShipmentEvent[]> {
-  const events = shipmentEvents.filter((event) => event.id == shipmentId)
+export async function getShipmentEvents(shipmentId: string): Promise<ShipmentEvent[]> {
+  const events = shipmentEvents.filter((event) => event.shipmentId === shipmentId)
     .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
 
   return events;
+}
+
+export async function getShipmentDetailsById(shipmentId: string): Promise<ShipmentDetails | null> {
+
+  const shipment = await getShipmentById(shipmentId);
+
+  if (!shipment) {
+    return null;
+  }
+
+  const [carrier, origin, destination, exception, events] = await Promise.all([
+    getCarrierById(shipment?.carrierId),
+    getLocationById(shipment?.originId),
+    getLocationById(shipment?.destinationId),
+    shipment?.exceptionId ? getExceptionById(shipment?.exceptionId) : Promise.resolve(null),
+    getShipmentEvents(shipment?.id)
+  ])
+
+  return {
+    shipment,
+    carrier,
+    origin,
+    destination,
+    exception,
+    events,
+  };
 }
