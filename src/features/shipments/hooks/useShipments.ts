@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getShipmentsList } from '../services/shipments.service';
 import type { ShipmentListItem } from '../types/shipmentList.types';
 
@@ -9,33 +9,33 @@ const useShipments = () => {
   const [error, setError] = useState<string | null>(null);
 
 
-  useEffect(() => {
-    const fetchShipments = async () => {
-      try {
+  const fetchShipments = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
 
-        setIsLoading(true);
-        setError(null);
-        const data = await getShipmentsList();
-        setShipments(data)
-
-
-      } catch (error) {
-        setError(error instanceof Error ? error.message : "Failed to fetch shipments");
-
-
-      } finally {
-        setIsLoading(false)
-      }
+      const data = await getShipmentsList();
+      setShipments(data);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Failed to fetch shipments."
+      );
+    } finally {
+      setIsLoading(false);
     }
+  }, []);
 
-    fetchShipments()
-
-  }, [])
+  useEffect(() => {
+    fetchShipments();
+  }, [fetchShipments]);
 
   return {
     shipments,
     isLoading,
-    error
+    error,
+    refetch: fetchShipments
   }
 }
 

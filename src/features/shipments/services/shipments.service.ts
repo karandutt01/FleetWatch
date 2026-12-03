@@ -96,3 +96,22 @@ export async function getShipmentsList(): Promise<ShipmentListItem[]> {
 
   return shipmentsList;
 }
+
+export async function updateExceptionStatus(exceptionId: string, status: ShipmentException["status"]): Promise<ShipmentException | null> {
+
+  const exceptionIndex = exceptions.findIndex((item: ShipmentException) => item.id == exceptionId);
+
+  if (exceptionIndex === -1) {
+    return null;
+  }
+
+  const updatedException = {
+    ...exceptions[exceptionIndex],
+    status,
+    updatedAt: new Date().toISOString(),
+  };
+
+  exceptions[exceptionIndex] = updatedException;
+
+  return updatedException;
+}
