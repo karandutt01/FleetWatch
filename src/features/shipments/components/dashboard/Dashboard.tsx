@@ -45,9 +45,9 @@ const Dashboard = () => {
 
     const matchesStatus = statusFilter === "ALL" || shipment.status === statusFilter;
 
-    const matchesPriorrity = priorityFilter === "ALL" || shipment.priority === priorityFilter;
+    const matchesPriority = priorityFilter === "ALL" || shipment.priority === priorityFilter;
 
-    return matchesSearch && matchesStatus && matchesPriorrity;
+    return matchesSearch && matchesStatus && matchesPriority;
   });
 
 
@@ -109,7 +109,7 @@ const Dashboard = () => {
           delayedShipments={delayedShipments}
         />
 
-        <div className="mt-8 mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 mb-4 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">
               All Shipments
@@ -120,20 +120,22 @@ const Dashboard = () => {
             </p>
           </div>
 
-          <div className="relative w-full sm:max-w-sm">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            />
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:w-auto lg:grid-cols-4">
+            <div className="relative w-full sm:col-span-2 lg:col-span-1">
+              <Search
+                size={18}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              />
 
-            <input
-              type="text"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search by shipment ID or destination..."
-              aria-label="Search shipments by ID or destination"
-              className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
+              <input
+                type="text"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search shipments..."
+                aria-label="Search shipments by ID or destination"
+                className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm"
+              />
+            </div>
 
             <select
               value={statusFilter}
@@ -141,7 +143,7 @@ const Dashboard = () => {
                 setStatusFilter(event.target.value as ShipmentStatus | "ALL")
               }
               aria-label="Filter shipments by status"
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="ALL">All Status</option>
               <option value="IN_TRANSIT">In Transit</option>
@@ -155,7 +157,7 @@ const Dashboard = () => {
                 setPriorityFilter(event.target.value as Priority | "ALL")
               }
               aria-label="Filter shipments by priority"
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="ALL">All Priorities</option>
               <option value="CRITICAL">Critical</option>
@@ -170,7 +172,7 @@ const Dashboard = () => {
                 setSort(event.target.value as "asc" | "desc")
               }
               aria-label="Sort shipments by estimated delivery"
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="asc">ETA: Earliest First</option>
               <option value="desc">ETA: Latest First</option>

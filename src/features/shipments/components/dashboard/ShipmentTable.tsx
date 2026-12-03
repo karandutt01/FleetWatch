@@ -10,12 +10,7 @@ interface ShipmentTableProps {
 const ShipmentTable = ({ shipments, onViewDetails }: ShipmentTableProps) => {
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <header className="my-3">
-        <h1 className="text-2xl font-bold text-gray-900">
-          All Shipments: {shipments.length}
-        </h1>
-      </header>
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-[850px] text-left text-sm">
         <thead className="bg-gray-50 text-gray-600">
           <tr>
             <th className="px-5 py-4 font-medium">Shipment ID</th>
