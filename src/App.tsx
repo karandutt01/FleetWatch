@@ -1,4 +1,5 @@
 import './App.css'
+import Dashboard from './features/shipments/components/dashboard/Dashboard'
 
 function App() {
 
@@ -7,6 +8,7 @@ function App() {
       <h1 className="text-2xl font-bold">
         FleetWatch
       </h1>
+      <Dashboard />
     </main>
 
   )
