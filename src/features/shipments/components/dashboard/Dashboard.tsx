@@ -9,11 +9,13 @@ import type { Priority, ShipmentStatus } from "../../types/shipment.type";
 import useShipmentDetails from "../../hooks/useShipmentDetails";
 import ShipmentDetailsDrawer from "./ShipmentDetailsDrawer";
 import ShipmentTableSkeleton from "./ShipmentTableSkeleton";
+import { useShipmentWebSocket } from "../../hooks/useShipmentWebSocket";
+import type { ShipmentUpdatedEvent } from "../../types/shipment.websocket.type";
 
 
 const Dashboard = () => {
 
-  const { shipments, isLoading, error, refetch } = useShipments();
+  const { shipments, isLoading, error, refetch, updateShipment } = useShipments();
   const {
     totalShipments,
     inTransitShipments,
@@ -34,6 +36,10 @@ const Dashboard = () => {
     handleUpdateExceptionStatus
   } = useShipmentDetails(viewShipmentId)
 
+
+  const { connectionStatus } = useShipmentWebSocket(handleShipmentUpdate)
+  console.log("WebSocket status:", connectionStatus);
+
   // Filter shipments based on search, status, and priority
   const filteredShipments = shipments.filter((shipment) => {
 
@@ -50,10 +56,18 @@ const Dashboard = () => {
     return matchesSearch && matchesStatus && matchesPriority;
   });
 
-
   // Determine which shipments to display based on search and filters
   const displayedShipments = search.trim() || statusFilter !== "ALL" || priorityFilter !== "ALL" ? filteredShipments : shipments;
 
+
+  function handleShipmentUpdate(event: ShipmentUpdatedEvent) {
+    const { shipmentId, status, updatedAt } = event.payload;
+
+    updateShipment(shipmentId, {
+      status,
+      updatedAt
+    })
+  }
 
   // Sorting Shipments by Estimated Delivery Date
   const sortShipments = [...displayedShipments].sort((a, b) => {

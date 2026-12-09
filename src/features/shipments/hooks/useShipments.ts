@@ -31,11 +31,21 @@ const useShipments = () => {
     fetchShipments();
   }, [fetchShipments]);
 
+
+  const updateShipment = (shipmentId: string, updatedFields: Partial<ShipmentListItem>) => {
+    setShipments((prevShipments) =>
+      prevShipments.map((shipment) =>
+        shipment.id === shipmentId ? { ...shipment, ...updatedFields } : shipment
+      )
+    )
+  }
+
   return {
     shipments,
     isLoading,
     error,
-    refetch: fetchShipments
+    refetch: fetchShipments,
+    updateShipment
   }
 }
 
